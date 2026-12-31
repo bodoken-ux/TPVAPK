@@ -1,3 +1,0 @@
--keep class com.itextpdf.** { *; }
--dontwarn com.itextpdf.**
--keep class com.google.zxing.** { *; }
