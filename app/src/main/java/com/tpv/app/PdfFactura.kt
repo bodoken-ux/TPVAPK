@@ -131,7 +131,8 @@ object PdfFactura {
         val logo = cargarLogo(context, a.logoUri)
         if (logo != null) {
             izq.add(
-                Image(logo).scaleToFit(120f, 60f)
+                Image(ImageDataFactory.create(logo)).setAutoScale(true)
+                    .setMaxWidth(120f).setMaxHeight(60f)
                     .setHorizontalAlignment(HorizontalAlignment.LEFT).setMarginBottom(6f)
             )
         }
@@ -248,7 +249,7 @@ object PdfFactura {
                 Paragraph("QR de cotejo").setFont(fr).setFontSize(7f).setFontColor(gris)
                     .setMarginTop(10f)
             )
-            document.add(Image(ImageDataFactory.create(png(qr))).scaleToFit(110f, 110f))
+            document.add(Image(ImageDataFactory.create(png(qr))).setWidth(110f).setHeight(110f))
             document.add(Paragraph(urlQr).setFont(fr).setFontSize(6f).setFontColor(gris))
         }
     }
@@ -358,8 +359,9 @@ object PdfFactura {
 
         val qr = qrBitmap(urlQr(a, f), 320)
         if (qr != null) {
+            val lado = util * mmPt - 10f
             document.add(
-                Image(ImageDataFactory.create(png(qr))).scaleToFit(util * mmPt - 10f, util * mmPt - 10f)
+                Image(ImageDataFactory.create(png(qr))).setWidth(lado).setHeight(lado)
                     .setHorizontalAlignment(HorizontalAlignment.CENTER).setMarginTop(6f)
             )
         }
