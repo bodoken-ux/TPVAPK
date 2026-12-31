@@ -190,7 +190,7 @@ interface TpvDao {
     suspend fun contarConsumos(id: Long): Int
 
     /* Consumos */
-    @Query("SELECT * FROM consumos WHERE mesaId = :id ORDER BY creado")
+    @Query("SELECT * FROM consumos WHERE mesaId = :mesaId ORDER BY creado")
     suspend fun consumos(mesaId: Long): List<Consumo>
 
     @Insert
