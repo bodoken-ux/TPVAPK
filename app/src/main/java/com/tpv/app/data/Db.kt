@@ -272,9 +272,9 @@ abstract class TpvDatabase : RoomDatabase() {
                     TpvDatabase::class.java,
                     "tpv.db"
                 )
-                    // Al actualizar desde la versión anterior se conservan productos,
-                    // clientes y facturas; las tablas nuevas se crean solas.
-                    .fallbackToDestructiveMigration(onDestructiveMigration = { }, dropAllTables = false)
+                    // Al actualizar desde una versión con otro esquema, Room recrea las
+                    // tablas que haga falta para que la aplicación abra sin fallar.
+                    .fallbackToDestructiveMigration()
                     .build().also { instancia = it }
             }
     }
